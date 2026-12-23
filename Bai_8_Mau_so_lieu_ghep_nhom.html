@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 8. Mẫu số liệu ghép nhóm | Toán 11 KNTT</title>
+<style>
+:root{
+  --dark:#0e4756;--main:#0e7490;--pale:#e6f6fa;--ink:#1b2d33;--muted:#566c73;
+  --line:#cfe7ee;--paper:#ffffff;--bg:#f2fafc;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(14,71,86,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#0d4a5a,#1b8aa6);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f9fd}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--dark);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--pale)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--dark);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--pale);color:var(--main);font-weight:800;font-size:17px}
+h3{color:#0f5c6e;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--main);background:#eef9fc;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbfd;border:1px dashed #60b6cc;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--dark);margin:12px 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfe}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--pale);color:var(--dark);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--pale);color:var(--dark);font-weight:700}
+tr:nth-child(even) td{background:#fafdfe}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fbfefe}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--dark)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#edf8fb}
+.option input{margin-top:4px;accent-color:var(--main);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--main)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--main);color:#fff}
+.btn-primary:hover{background:var(--dark)}
+.btn-secondary{background:#dff2f7;color:var(--dark)}
+.btn-secondary:hover{background:#c9e9f2}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--pale);border:1px solid #8ad2e3;color:var(--dark);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--dark);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(14,71,86,0.06)}
+.nav-pill:hover{background:var(--pale);border-color:#79c4d8}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương III • Bài 8 • Toán 11 KNTT</span>
+  </div>
+  <h1>Bài 8. Mẫu số liệu ghép nhóm</h1>
+  <p>Khái niệm mẫu số liệu ghép nhóm, nửa khoảng [ai; ai+1), độ dài nhóm, giá trị đại diện và cách ghép nhóm số liệu.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#ghep-nhom">1. Khái niệm & Giá trị đại diện</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="ghep-nhom">
+    <h2 class="section"><span class="num">1</span> Cấu trúc bảng tần số ghép nhóm và Giá trị đại diện</h2>
+    
+        <ul>
+          <li>Các nhóm thường viết dưới dạng nửa khoảng <span class="key">[a<sub>i</sub>; a<sub>i+1</sub>)</span> (nhóm cuối cùng có thể là [a<sub>k</sub>; a<sub>k+1</sub>]).</li>
+          <li><strong>Độ dài của nhóm:</strong> L<sub>i</sub> = a<sub>i+1</sub> − a<sub>i</sub> (thường chọn các nhóm có độ dài bằng nhau).</li>
+          <li><strong>Giá trị đại diện của nhóm [a<sub>i</sub>; a<sub>i+1</sub>):</strong>
+            <div class="formula">c<sub>i</sub> = (a<sub>i</sub> + a<sub>i+1</sub>) / 2</div>
+          </li>
+          <li><strong>Cỡ mẫu:</strong> n = n<sub>1</sub> + n<sub>2</sub> + ... + n<sub>k</sub> (tổng các tần số).</li>
+        </ul>
+        <div class="note"><strong>Quy tắc xếp số liệu vào nhóm:</strong> Số liệu bằng đầu mút trái a<sub>i</sub> thuộc nhóm [a<sub>i</sub>; a<sub>i+1</sub>); số liệu bằng đầu mút phải a<sub>i+1</sub> thuộc nhóm kế tiếp [a<sub>i+1</sub>; a<sub>i+2</sub>).</div>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Bảng thống kê thời gian chạy 100 m (giây) của 20 học sinh gồm 4 nhóm: [12; 13) có 3 HS; [13; 14) có 8 HS; [14; 15) có 6 HS; [15; 16) có 3 HS. Xét các khẳng định sau:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_7_Cap_so_nhan.html">← Bài 7. Cấp số nhân</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_9_Cac_so_dac_trung_do_xu_the_trung_tam.html">Bài 9. Số đặc trưng đo xu thế trung tâm →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Toán 11 (Bài 1 – Bài 16) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Giá trị đại diện của nhóm số liệu [20; 30) là bao nhiêu?", "a": ["20.", "25.", "30.", "10."], "k": 1, "why": "ci = (20 + 30) / 2 = 25."}, {"q": "Độ dài của nhóm số liệu [15; 25) bằng bao nhiêu?", "a": ["10.", "20.", "15.", "25."], "k": 0, "why": "Độ dài nhóm = 25 - 15 = 10."}, {"q": "Trong bảng tần số ghép nhóm gồm các nhóm [0; 10), [10; 20), [20; 30), giá trị x = 10 được xếp vào nhóm nào?", "a": ["Nhóm [0; 10).", "Nhóm [10; 20).", "Nhóm [20; 30).", "Không thuộc nhóm nào."], "k": 1, "why": "Nửa khoảng [10; 20) chứa đầu mút 10, còn [0; 10) không chứa 10."}, {"q": "Cho bảng tần số ghép nhóm có tần số các nhóm lần lượt là 4; 9; 12; 5. Cỡ mẫu n của mẫu số liệu là bao nhiêu?", "a": ["25.", "30.", "20.", "35."], "k": 1, "why": "n = 4 + 9 + 12 + 5 = 30."}, {"q": "Khi chuyển một mẫu số liệu không ghép nhóm gồm nhiều giá trị khác nhau sang dạng ghép nhóm, điều nào sau đây đúng?", "a": ["Giúp dễ quan sát xu thế phân bố của dữ liệu lớn nhưng làm mất đi giá trị chính xác của từng số liệu ban đầu.", "Làm tăng cỡ mẫu lên gấp đôi.", "Chỉ áp dụng cho dữ liệu chữ.", "Không thể tính được số trung bình nữa."], "k": 0, "why": "Ghép nhóm giúp tóm tắt dữ liệu lớn trực quan nhưng các số liệu trong cùng nhóm được đại diện bởi trung điểm ci."}];
+const tfItems = [["a) Cỡ mẫu n = 20.", true, "Đúng – 3 + 8 + 6 + 3 = 20."], ["b) Độ dài của mỗi nhóm đều bằng 1 giây.", true, "Đúng – hiệu hai đầu mút mỗi nhóm là 1."], ["c) Giá trị đại diện của nhóm [13; 14) là 13,5.", true, "Đúng – (13 + 14)/2 = 13,5."], ["d) Một học sinh chạy hết đúng 14,0 giây sẽ được xếp vào nhóm [13; 14).", false, "Sai – 14,0 thuộc nhóm [14; 15)."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>
