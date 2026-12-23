@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập ôn tập Toán 11 (Bài 1 – Bài 16)</title>
+<style>
+:root{--dark:#0e4756;--main:#0e7490;--pale:#e6f6fa;--line:#cfe7ee;--ink:#1b2d33;--muted:#566c73;--bg:#f2fafc;--good-bg:#e7f7ee;--good:#166534;--bad-bg:#fef2f2;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#0d4a5a,#1b8aa6);color:#fff;padding:34px 18px;text-align:center}
+.top-bar{max-width:1020px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35)}
+.back-btn:hover{background:rgba(255,255,255,0.28)}
+header h1{margin:6px 0;font-size:clamp(24px,4vw,34px)}
+header p{margin:0;color:#e6f9fd}
+main{max-width:1020px;margin:22px auto;padding:0 16px 50px}
+.toolbar{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 8px 22px rgba(14,71,86,0.08);margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--line);background:#f7fcfe;color:var(--dark);padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.filter-btn.active{background:var(--main);color:#fff;border-color:var(--main)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button.act{border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+.primary{background:var(--main);color:#fff}
+.primary:hover{background:var(--dark)}
+.secondary{background:#dff2f7;color:var(--dark)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px rgba(14,71,86,0.05)}
+h2.sec{color:var(--dark);margin:0 0 14px;font-size:21px;border-bottom:2px solid var(--pale);padding-bottom:8px}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fbfefe}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.badge{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--main);background:var(--pale);padding:3px 9px;border-radius:999px}
+.mini-check{border:1px solid #9dd6e5;background:#fff;color:var(--dark);padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer}
+.mini-check:hover{background:var(--pale)}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--dark)}
+.option{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent}
+.option:hover{background:#edf8fb}
+.option input{margin-top:4px;accent-color:var(--main);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfchoices{display:flex;gap:18px;margin-top:6px}
+.tfchoices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfchoices input{accent-color:var(--main)}
+.fb{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.fb.show{display:block}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+#summary{display:none;background:var(--pale);border:1px solid #8ad2e3;color:var(--dark);padding:16px 18px;border-radius:14px;margin-bottom:18px;font-weight:700;font-size:16.5px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <a class="back-btn" href="Kiem_tra_thu_Toan_11_De_1.html">Sang Đề thi thử 1 →</a>
+  </div>
+  <h1>BÀI TẬP ÔN TẬP TOÁN 11 (BÀI 1 – BÀI 16)</h1>
+  <p>Tổng hợp Chương I–V (32 câu Trắc nghiệm + 8 câu Đúng/Sai) • Lọc theo chương &amp; Giải thích chi tiết ngay</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">Tất cả</button>
+      <button class="filter-btn" onclick="setFilter('c1', this)">Ch.I Lượng giác</button>
+      <button class="filter-btn" onclick="setFilter('c2', this)">Ch.II Dãy số</button>
+      <button class="filter-btn" onclick="setFilter('c3', this)">Ch.III Thống kê</button>
+      <button class="filter-btn" onclick="setFilter('c4', this)">Ch.IV Song song</button>
+      <button class="filter-btn" onclick="setFilter('c5', this)">Ch.V Giới hạn</button>
+    </div>
+    <div class="actions">
+      <button class="act primary" onclick="checkAll()">Chấm toàn bộ</button>
+      <button class="act secondary" onclick="shuffleQuestions()">Xáo câu hỏi</button>
+      <button class="act secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+  </div>
+
+  <div id="summary"></div>
+
+  <section class="panel">
+    <h2 class="sec">Phần I. Trắc nghiệm nhiều lựa chọn (<span id="mcCount"></span> câu)</h2>
+    <div id="mcList"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="sec">Phần II. Trắc nghiệm Đúng / Sai (<span id="tfCount"></span> câu)</h2>
+    <div id="tfList"></div>
+  </section>
+
+  <footer>Ôn tập kiến thức Toán 11 (Bài 1 – Bài 16) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</main>
+
+<script>
+let MC = [{"g": "c1", "lesson": "Bài 1", "q": "Đổi góc 150° sang đơn vị radian ta được kết quả nào?", "opts": ["2π/3.", "5π/6.", "3π/4.", "7π/6."], "k": 1, "why": "150° = 150 × π / 180 = 5π/6 rad."}, {"g": "c1", "lesson": "Bài 1", "q": "Cho cos α = -3/5 với π/2 < α < π. Giá trị của sin α bằng bao nhiêu?", "opts": ["4/5.", "-4/5.", "3/4.", "-3/4."], "k": 0, "why": "sin²α = 1 - 9/25 = 16/25. Ở góc phần tư II, sin α > 0 ⇒ sin α = 4/5."}, {"g": "c1", "lesson": "Bài 2", "q": "Cho sin α = 1/4. Giá trị của cos 2α bằng bao nhiêu?", "opts": ["1/2.", "7/8.", "-7/8.", "15/16."], "k": 1, "why": "cos 2α = 1 - 2sin²α = 1 - 2(1/16) = 7/8."}, {"g": "c1", "lesson": "Bài 2", "q": "Biểu thức cos 4x · cos 2x bằng biểu thức nào sau đây?", "opts": ["½(cos 6x + cos 2x).", "½(cos 6x - cos 2x).", "cos 6x + cos 2x.", "½(sin 6x + sin 2x)."], "k": 0, "why": "cos a cos b = ½[cos(a+b) + cos(a-b)]."}, {"g": "c1", "lesson": "Bài 3", "q": "Tập xác định của hàm số y = cot x là gì?", "opts": ["ℝ.", "ℝ \\ {kπ | k ∈ ℤ}.", "ℝ \\ {π/2 + kπ | k ∈ ℤ}.", "ℝ \\ {k2π | k ∈ ℤ}."], "k": 1, "why": "cot x = cos x / sin x xác định khi sin x ≠ 0 ⇔ x ≠ kπ."}, {"g": "c1", "lesson": "Bài 3", "q": "Chu kì tuần hoàn nhỏ nhất của hàm số y = tan(3x + 1) là bao nhiêu?", "opts": ["2π.", "π.", "π/3.", "2π/3."], "k": 2, "why": "Hàm tan(ax + b) có chu kì T = π / |a| = π/3."}, {"g": "c1", "lesson": "Bài 4", "q": "Nghiệm của phương trình cos x = -1 là gì (k ∈ ℤ)?", "opts": ["x = π + k2π.", "x = k2π.", "x = π/2 + kπ.", "x = π + kπ."], "k": 0, "why": "cos x = -1 ⇔ x = π + k2π."}, {"g": "c1", "lesson": "Bài 4", "q": "Số nghiệm của phương trình sin x = 1/2 trên khoảng (0; 2π) là bao nhiêu?", "opts": ["1.", "2.", "3.", "4."], "k": 1, "why": "Trên (0; 2π) có 2 nghiệm là π/6 và 5π/6."}, {"g": "c2", "lesson": "Bài 5", "q": "Cho dãy số (un) với un = (-1)^n · n. Số hạng u4 bằng bao nhiêu?", "opts": ["-4.", "4.", "16.", "-1."], "k": 1, "why": "u4 = (-1)^4 × 4 = 4."}, {"g": "c2", "lesson": "Bài 5", "q": "Dãy số nào sau đây là dãy số GIẢM?", "opts": ["un = 2n + 1.", "un = 1/n.", "un = 2^n.", "un = n²."], "k": 1, "why": "u(n+1) = 1/(n+1) < 1/n = un với mọi n ∈ ℕ*."}, {"g": "c2", "lesson": "Bài 6", "q": "Cho cấp số cộng (un) có u1 = 5 và công sai d = -2. Giá trị u8 bằng bao nhiêu?", "opts": ["-9.", "-11.", "19.", "-7."], "k": 0, "why": "u8 = u1 + 7d = 5 + 7(-2) = -9."}, {"g": "c2", "lesson": "Bài 6", "q": "Tổng 20 số hạng đầu tiên của cấp số cộng có u1 = 2 và u20 = 40 bằng bao nhiêu?", "opts": ["420.", "840.", "400.", "210."], "k": 0, "why": "S20 = 20 × (2 + 40) / 2 = 10 × 42 = 420."}, {"g": "c2", "lesson": "Bài 7", "q": "Cho cấp số nhân (un) có u1 = 4 và công bội q = 1/2. Giá trị của u5 bằng bao nhiêu?", "opts": ["1/2.", "1/4.", "1/8.", "1."], "k": 1, "why": "u5 = 4 × (1/2)^4 = 4 / 16 = 1/4."}, {"g": "c2", "lesson": "Bài 7", "q": "Cho cấp số nhân (un) có u2 = 6 và u4 = 54 (q > 0). Công bội q bằng bao nhiêu?", "opts": ["2.", "3.", "9.", "6."], "k": 1, "why": "q² = u4 / u2 = 54 / 6 = 9 ⇒ q = 3 (vì q > 0)."}, {"g": "c3", "lesson": "Bài 8", "q": "Giá trị đại diện của nhóm số liệu ghép nhóm [40; 60) là bao nhiêu?", "opts": ["40.", "50.", "60.", "20."], "k": 1, "why": "ci = (40 + 60) / 2 = 50."}, {"g": "c3", "lesson": "Bài 8", "q": "Một mẫu số liệu ghép nhóm có tần số các nhóm là 5; 8; 12; 10; 5. Cỡ mẫu n bằng bao nhiêu?", "opts": ["35.", "40.", "45.", "30."], "k": 1, "why": "n = 5 + 8 + 12 + 10 + 5 = 40."}, {"g": "c3", "lesson": "Bài 9", "q": "Cho mẫu ghép nhóm có cỡ mẫu n = 60. Nhóm chứa tứ phân vị thứ ba Q3 là nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng bao nhiêu?", "opts": ["15.", "30.", "45.", "60."], "k": 2, "why": "Vị trí Q3 ứng với 3n/4 = 3×60/4 = 45."}, {"g": "c3", "lesson": "Bài 9", "q": "Nhóm chứa mốt (M0) của một mẫu số liệu ghép nhóm là nhóm có đặc điểm gì?", "opts": ["Có tần số lớn nhất.", "Có độ dài lớn nhất.", "Nằm ở chính giữa bảng.", "Có giá trị đại diện lớn nhất."], "k": 0, "why": "Mốt thuộc nhóm có tần số lớn nhất."}, {"g": "c4", "lesson": "Bài 10", "q": "Cho hình chóp S.ABCD có đáy ABCD là tứ giác có các cặp cạnh đối không song song. Giao tuyến của (SAC) và (SBD) là gì?", "opts": ["SA.", "SO (với O = AC ∩ BD).", "SI (với I = AB ∩ CD).", "BC."], "k": 1, "why": "S và O = AC ∩ BD là 2 điểm chung phân biệt của (SAC) và (SBD)."}, {"g": "c4", "lesson": "Bài 11", "q": "Trong không gian, hai đường thẳng chéo nhau là hai đường thẳng:", "opts": ["Không có điểm chung và cùng nằm trong một mặt phẳng.", "Không cùng nằm trong một mặt phẳng nào.", "Vuông góc với nhau tại một điểm.", "Cắt nhau tại vô cực."], "k": 1, "why": "Định nghĩa hai đường thẳng chéo nhau: không đồng phẳng."}, {"g": "c4", "lesson": "Bài 11", "q": "Cho hình tứ diện ABCD. Gọi M, N lần lượt là trung điểm AB và CD. Vị trí tương đối giữa MN và AC là gì?", "opts": ["Song song.", "Cắt nhau.", "Chéo nhau.", "Trùng nhau."], "k": 2, "why": "A, C, M đồng phẳng trong (ABC) nhưng N ∉ (ABC) nên MN và AC chéo nhau."}, {"g": "c4", "lesson": "Bài 12", "q": "Cho đường thẳng a song song với mặt phẳng (P). Khẳng định nào sau đây đúng?", "opts": ["a song song với mọi đường thẳng nằm trong (P).", "a không có điểm chung với (P).", "a cắt (P) tại một điểm.", "Mọi mặt phẳng chứa a đều song song với (P)."], "k": 1, "why": "Định nghĩa d // (P) ⇔ d và (P) không có điểm chung."}, {"g": "c4", "lesson": "Bài 12", "q": "Cho tứ diện ABCD, G1 và G2 lần lượt là trọng tâm các tam giác ABC và ABD. Đường thẳng G1G2 song song với mặt phẳng nào?", "opts": ["(ABC).", "(ABD).", "(ACD) và (BCD).", "(ABG1)."], "k": 2, "why": "G1G2 // CD (tỉ lệ 1/3), mà CD là giao tuyến của (ACD) và (BCD) ⇒ G1G2 song song với cả (ACD) và (BCD)."}, {"g": "c4", "lesson": "Bài 13", "q": "Nếu hai mặt phẳng (P) và (Q) song song với nhau và một đường thẳng d nằm trong (P) thì vị trí của d với (Q) là gì?", "opts": ["d cắt (Q).", "d // (Q).", "d ⊂ (Q).", "d vuông góc (Q)."], "k": 1, "why": "Mọi đường thẳng nằm trong (P) đều song song với (Q)."}, {"g": "c4", "lesson": "Bài 14", "q": "Qua phép chiếu song song, hình ảnh của hai đường thẳng song song (nằm trong mặt phẳng không song song phương chiếu) sẽ như thế nào?", "opts": ["Luôn cắt nhau.", "Song song hoặc trùng nhau.", "Chéo nhau.", "Vuông góc nhau."], "k": 1, "why": "Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau."}, {"g": "c4", "lesson": "Bài 14", "q": "Phép chiếu song song KHÔNG bảo toàn tính chất nào sau đây?", "opts": ["Tính thẳng hàng của 3 điểm.", "Thứ tự của 3 điểm thẳng hàng.", "Tỉ số độ dài của hai đoạn thẳng cùng nằm trên 1 đường thẳng.", "Độ dài của một đoạn thẳng bất kì."], "k": 3, "why": "Độ dài đoạn thẳng có thể bị co giãn tùy theo góc nghiêng với phương chiếu."}, {"g": "c5", "lesson": "Bài 15", "q": "Giá trị của lim (5n² - 2n + 1) / (n² + 4) bằng bao nhiêu?", "opts": ["0.", "5.", "1/4.", "+∞."], "k": 1, "why": "Bậc tử = bậc mẫu = 2 ⇒ lim = 5 / 1 = 5."}, {"g": "c5", "lesson": "Bài 15", "q": "Giá trị của lim (2^n + 3^n) / (3^(n+1) - 1) bằng bao nhiêu?", "opts": ["1.", "1/3.", "2/3.", "0."], "k": 1, "why": "Chia tử và mẫu cho 3^n: ((2/3)^n + 1) / (3 - (1/3)^n) → 1 / 3."}, {"g": "c5", "lesson": "Bài 15", "q": "Tổng của cấp số nhân lùi vô hạn có u1 = 3 và q = -1/2 bằng bao nhiêu?", "opts": ["6.", "2.", "3/2.", "1."], "k": 1, "why": "S = u1 / (1 - q) = 3 / (1 + 1/2) = 3 / 1,5 = 2."}, {"g": "c5", "lesson": "Bài 16", "q": "Giá trị của lim(x→3) (x² - 5x + 6) / (x - 3) bằng bao nhiêu?", "opts": ["0.", "1.", "3.", "-1."], "k": 1, "why": "(x - 2)(x - 3)/(x - 3) = x - 2 → 3 - 2 = 1."}, {"g": "c5", "lesson": "Bài 16", "q": "Giá trị của lim(x→-∞) (2x - 1) / (x + 5) bằng bao nhiêu?", "opts": ["-1/5.", "2.", "-2.", "0."], "k": 1, "why": "Chia tử và mẫu cho x ⇒ 2 / 1 = 2."}, {"g": "c5", "lesson": "Bài 16", "q": "Giá trị của lim(x→2-) (x + 3) / (x - 2) bằng bao nhiêu?", "opts": ["+∞.", "-∞.", "5.", "0."], "k": 1, "why": "Tử → 5 > 0; mẫu (x - 2) → 0- (vì x < 2) ⇒ kết quả -∞."}];
+let TF = [{"g": "c1", "lesson": "Bài 1 & 2", "stem": "Cho sin α = 5/13 với 0 < α < π/2. Xét các khẳng định sau:", "items": [["a) cos α = 12/13.", true, "cos²α = 1 - 25/169 = 144/169, ở góc I nên cos α > 0."], ["b) sin 2α = 120/169.", true, "sin 2α = 2·(5/13)·(12/13) = 120/169."], ["c) cos 2α = 119/169.", true, "cos 2α = 1 - 2(25/169) = 119/169."], ["d) tan α = 12/5.", false, "Sai – tan α = sin α / cos α = 5/12."]]}, {"g": "c1", "lesson": "Bài 3 & 4", "stem": "Xét hàm số y = sin 2x và phương trình sin 2x = 0 trên đoạn [0; π].", "items": [["a) Hàm số y = sin 2x là hàm số lẻ.", true, "sin(-2x) = -sin 2x."], ["b) Chu kì tuần hoàn của hàm số là T = π.", true, "T = 2π/2 = π."], ["c) Phương trình sin 2x = 0 có nghiệm tổng quát là x = kπ (k ∈ ℤ).", false, "Sai – 2x = kπ ⇔ x = kπ/2."], ["d) Trên đoạn [0; π], phương trình sin 2x = 0 có 3 nghiệm.", true, "Gồm 0, π/2, π."]]}, {"g": "c2", "lesson": "Bài 5 & 6", "stem": "Cho cấp số cộng (un) có u1 = 4 và công sai d = 3.", "items": [["a) Đây là một dãy số tăng.", true, "Vì công sai d = 3 > 0."], ["b) Số hạng thứ 5 là u5 = 16.", true, "u5 = 4 + 4×3 = 16."], ["c) Số 31 là số hạng thứ 10 của cấp số cộng.", true, "4 + (n-1)×3 = 31 ⇒ n = 10."], ["d) Tổng 5 số hạng đầu S5 = 45.", false, "Sai – S5 = 5×(4 + 16)/2 = 50."]]}, {"g": "c2", "lesson": "Bài 7", "stem": "Cho cấp số nhân (un) có u1 = 2 và công bội q = 2.", "items": [["a) u5 = 32.", true, "u5 = 2 × 2^4 = 32."], ["b) u3² = u2 · u4.", true, "Tính chất 3 số hạng liên tiếp của CSN."], ["c) Tổng 6 số hạng đầu S6 = 126.", true, "S6 = 2×(2^6 - 1)/(2 - 1) = 126."], ["d) Dãy số (un) bị chặn trên.", false, "Sai – un = 2^n → +∞ nên không bị chặn trên."]]}, {"g": "c3", "lesson": "Bài 8 & 9", "stem": "Bảng ghép nhóm điểm kiểm tra của 30 học sinh: [4; 6): 6 HS; [6; 8): 16 HS; [8; 10]: 8 HS.", "items": [["a) Giá trị đại diện của nhóm [6; 8) là 7.", true, "(6 + 8)/2 = 7."], ["b) Nhóm chứa mốt là [6; 8).", true, "Tần số 16 lớn nhất."], ["c) Số trung bình cộng của mẫu số liệu là 7,13 (làm tròn 2 chữ số).", true, "(6×5 + 16×7 + 8×9)/30 = 214/30 ≈ 7,13."], ["d) Trung vị Me thuộc nhóm [8; 10].", false, "Sai – n/2 = 15, tích lũy đến [6; 8) là 22 ≥ 15 nên Me thuộc [6; 8)."]]}, {"g": "c4", "lesson": "Bài 10, 11 & 12", "stem": "Cho hình chóp S.ABCD có đáy ABCD là hình bình hành tâm O. Gọi M là trung điểm SC.", "items": [["a) Giao tuyến của (SAC) và (SBD) là SO.", true, "S và O là 2 điểm chung."], ["b) OM // SA.", true, "OM là đường trung bình ΔSAC."], ["c) SA // (MBD).", true, "SA // OM ⊂ (MBD)."], ["d) Hai đường thẳng AB và SC cắt nhau.", false, "Sai – AB và SC chéo nhau."]]}, {"g": "c4", "lesson": "Bài 13 & 14", "stem": "Xét quan hệ song song và phép chiếu song song trong không gian:", "items": [["a) Hai mặt phẳng cùng song song với mặt phẳng thứ ba thì song song với nhau (nếu phân biệt).", true, "Tính chất bắc cầu."], ["b) Các mặt bên của hình lăng trụ đều là hình bình hành.", true, "Các cạnh bên song song và bằng nhau."], ["c) Phép chiếu song song luôn bảo toàn số đo góc giữa hai đường thẳng.", false, "Sai – không bảo toàn góc."], ["d) Phép chiếu song song biến trung điểm đoạn thẳng (không song song phương chiếu) thành trung điểm của ảnh.", true, "Bảo toàn tỉ số độ dài."]]}, {"g": "c5", "lesson": "Bài 15 & 16", "stem": "Xét các giới hạn sau:", "items": [["a) lim(n→+∞) (3n - 1) / (n + 2) = 3.", true, "Chia tử và mẫu cho n."], ["b) Tổng S = 2 + 2/3 + 2/9 + ... = 3.", true, "u1 = 2, q = 1/3 ⇒ S = 2 / (1 - 1/3) = 3."], ["c) lim(x→1) (x² - 1) / (x - 1) = 2.", true, "Rút gọn (x - 1) còn x + 1 → 2."], ["d) lim(x→-∞) √(x² + 1) / x = 1.", false, "Sai – khi x → -∞ thì √(x²) = -x nên giới hạn bằng -1."]]}];
+let currentFilter = "all";
+
+function filteredMC(){ return currentFilter === "all" ? MC : MC.filter(x => x.g === currentFilter); }
+function filteredTF(){ return currentFilter === "all" ? TF : TF.filter(x => x.g === currentFilter); }
+
+function render(){
+  const mcs = filteredMC(), tfs = filteredTF();
+  document.getElementById("mcCount").textContent = mcs.length;
+  document.getElementById("tfCount").textContent = tfs.length;
+  const mcList = document.getElementById("mcList");
+  mcList.innerHTML = "";
+  mcs.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "qcard";
+    div.id = "mc_" + i;
+    div.innerHTML = `
+      <div class="qmeta"><span class="badge">${q.lesson}</span><button class="mini-check" onclick="checkOneMC(${i})">Xem đáp án</button></div>
+      <div class="qtitle">Câu ${i + 1}. ${q.q}</div>
+      <div>${q.opts.map((o, j) => `<label class="option"><input type="radio" name="mc_${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${o}</span></label>`).join("")}</div>
+      <div class="fb" id="mcfb_${i}"></div>`;
+    mcList.appendChild(div);
+  });
+
+  const tfList = document.getElementById("tfList");
+  tfList.innerHTML = "";
+  tfs.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "qcard";
+    div.id = "tf_" + i;
+    div.innerHTML = `
+      <div class="qmeta"><span class="badge">${q.lesson}</span><button class="mini-check" onclick="checkOneTF(${i})">Xem đáp án</button></div>
+      <div class="qtitle">Câu ${i + 1}. ${q.stem}</div>
+      <div>${q.items.map((it, j) => `
+        <div class="tfrow" id="tfrow_${i}_${j}">
+          <div>${it[0]}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="tf_${i}_${j}" value="true"> Đúng</label>
+            <label><input type="radio" name="tf_${i}_${j}" value="false"> Sai</label>
+          </div>
+        </div>`).join("")}</div>
+      <div class="fb" id="tffb_${i}"></div>`;
+    tfList.appendChild(div);
+  });
+  document.getElementById("summary").style.display = "none";
+}
+
+function checkOneMC(i){
+  const q = filteredMC()[i];
+  const chosen = document.querySelector(`input[name="mc_${i}"]:checked`);
+  document.querySelectorAll(`#mc_${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  const fb = document.getElementById("mcfb_" + i);
+  fb.className = "fb show " + (ok ? "good" : "bad");
+  fb.textContent = (ok ? "✓ Chính xác! " : (chosen ? "✗ Chưa đúng. " : "Chưa chọn đáp án. ") + "Đáp án đúng: " + "ABCD"[q.k] + ". ") + q.why;
+  return ok;
+}
+
+function checkOneTF(i){
+  const q = filteredTF()[i];
+  let right = 0;
+  const lines = [];
+  q.items.forEach((it, j) => {
+    const chosen = document.querySelector(`input[name="tf_${i}_${j}"]:checked`);
+    const row = document.getElementById(`tfrow_${i}_${j}`);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === it[1]){
+      right++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    lines.push(`${"abcd"[j]}) ${it[1] ? "Đúng" : "Sai"} — ${it[2]}`);
+  });
+  const fb = document.getElementById("tffb_" + i);
+  fb.className = "fb show " + (right === 4 ? "good" : "bad");
+  fb.innerHTML = `<strong>Đúng ${right}/4 ý.</strong><br>${lines.join("<br>")}`;
+  return right;
+}
+
+function checkAll(){
+  const mcs = filteredMC(), tfs = filteredTF();
+  let mcOk = 0, tfOk = 0;
+  mcs.forEach((_, i) => { if(checkOneMC(i)) mcOk++; });
+  tfs.forEach((_, i) => { tfOk += checkOneTF(i); });
+  const totalTF = tfs.length * 4;
+  const s = document.getElementById("summary");
+  s.style.display = "block";
+  s.textContent = `Kết quả ôn tập: Phần Trắc nghiệm đúng ${mcOk}/${mcs.length} câu • Phần Đúng/Sai đúng ${tfOk}/${totalTF} ý. Hãy xem phần giải thích ở từng câu để củng cố kiến thức nhé!`;
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function shuffleArr(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+}
+
+function shuffleQuestions(){
+  shuffleArr(MC);
+  shuffleArr(TF);
+  render();
+}
+
+function resetAll(){ render(); }
+render();
+</script>
+</body>
+</html>
