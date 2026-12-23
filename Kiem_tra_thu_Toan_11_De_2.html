@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra thử Toán 11 (Bài 1–16) – Đề số 2</title>
+<style>
+:root{--dark:#0e4756;--main:#0e7490;--pale:#e6f6fa;--line:#cfe7ee;--ink:#1b2d33;--muted:#566c73;--bg:#f2fafc;--good-bg:#e7f7ee;--good:#166534;--bad-bg:#fef2f2;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#1e3a8a,#3b82f6);color:#fff;padding:30px 18px;text-align:center}
+.top-bar{max-width:980px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35)}
+header h1{margin:6px 0;font-size:clamp(22px,4vw,32px)}
+header p{margin:0;color:#e6f9fd}
+main{max-width:980px;margin:22px auto;padding:0 16px 50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(14,71,86,0.06)}
+.intro{text-align:center;padding:32px 22px}
+.intro h2{color:var(--dark);margin-top:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;text-align:left}
+.rule-card{background:#f7fcfe;border:1px solid var(--line);border-radius:12px;padding:14px}
+.rule-card strong{color:var(--dark);display:block;margin-bottom:4px}
+.strict-box{display:inline-flex;align-items:center;gap:8px;background:#fffbeb;border:1px solid #f5d08a;padding:10px 14px;border-radius:10px;margin:10px 0 18px;font-size:14px;cursor:pointer}
+.strict-box input{accent-color:var(--main)}
+button{border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.primary{background:var(--main);color:#fff}
+.primary:hover{background:var(--dark)}
+.secondary{background:#dff2f7;color:var(--dark)}
+.hidden{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;background:rgba(242,250,252,0.96);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.timer{font-size:21px;font-weight:800;color:var(--dark);background:#fff;border:2px solid var(--line);padding:7px 15px;border-radius:10px;font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--bad);border-color:#f87171;background:#fef2f2}
+.progress{color:var(--muted);font-weight:700;font-size:14.5px}
+h2.section{color:var(--dark);font-size:20px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--pale)}
+.question{border:1px solid var(--line);border-radius:13px;padding:18px;margin:13px 0;background:#fff}
+.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--main);font-weight:700;margin-bottom:6px}
+.qhead{font-weight:700;margin-bottom:11px;color:var(--ink)}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent}
+.option:hover{background:#edf8fb}
+.option input{margin-top:4px;accent-color:var(--main);flex:none}
+.tfrow{padding:11px 0;border-top:1px solid #e9f4f7}
+.tfrow:first-of-type{border-top:0}
+.tfchoices{display:flex;gap:18px;margin-top:6px}
+.tfchoices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfchoices input{accent-color:var(--main)}
+.short-input{width:100%;max-width:280px;padding:10px 12px;border:1.5px solid #96d1e0;border-radius:9px;font-size:16px;font-weight:700;color:var(--dark);outline:none}
+.short-input:focus{border-color:var(--main);box-shadow:0 0 0 3px rgba(14,116,144,0.12)}
+.result{text-align:center}
+.score{font-size:44px;font-weight:800;color:var(--main);margin:10px 0}
+.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.score-box{background:#f7fcfe;border:1px solid var(--line);border-radius:12px;padding:14px}
+.score-box span{display:block;font-size:13px;color:var(--muted)}
+.score-box strong{font-size:20px;color:var(--dark)}
+.review-item{text-align:left;border:1px solid var(--line);border-radius:12px;padding:15px;margin:11px 0;background:#fbfefe}
+.review-item.ok{border-left:5px solid #16a34a;background:#f4fcf7}
+.review-item.no{border-left:5px solid #dc2626;background:#fff8f8}
+.rev-ans{font-size:14.5px;margin-top:6px}
+.rev-why{font-size:14px;color:var(--muted);margin-top:5px}
+.btn-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:720px){.rules,.score-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <a class="back-btn" href="Kiem_tra_thu_Toan_11_De_1.html">← Quay lại Đề số 1</a>
+  </div>
+  <h1>KIỂM TRA THỬ TOÁN 11 – ĐỀ SỐ 2</h1>
+  <p>Chương I – Chương V (Bài 1 – Bài 16) • Thông hiểu &amp; Vận dụng • Thời gian: 45 phút</p>
+</header>
+
+<main>
+  <section class="panel intro" id="startPanel">
+    <h2>Cấu trúc đề kiểm tra Toán 11 chuẩn GDPT 2018 (Bài 1 – Bài 16)</h2>
+    <p>Thời gian làm bài: <strong>45 phút</strong> • Tổng điểm: <strong>10,0 điểm</strong> • Tự động xáo trộn câu hỏi và phương án mỗi lần thi.</p>
+    <div class="rules">
+      <div class="rule-card"><strong>Phần I • Trắc nghiệm (4,0đ)</strong>16 câu nhiều lựa chọn (0,25 điểm / câu đúng).</div>
+      <div class="rule-card"><strong>Phần II • Đúng / Sai (4,0đ)</strong>4 câu (mỗi câu 4 ý). Thang lũy tiến: 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ.</div>
+      <div class="rule-card"><strong>Phần III • Trả lời ngắn (2,0đ)</strong>4 câu điền số / giá trị ngắn (0,5 điểm / câu đúng).</div>
+    </div>
+    <div>
+      <label class="strict-box">
+        <input type="checkbox" id="strictMode">
+        <span><strong>Chế độ phòng thi nghiêm túc</strong> (tự động nộp bài nếu chuyển tab / rời cửa sổ trình duyệt)</span>
+      </label>
+    </div>
+    <button class="primary" id="startBtn">Bắt đầu làm bài (45:00)</button>
+  </section>
+
+  <section id="quizPanel" class="hidden">
+    <div class="topbar">
+      <div class="timer" id="timer">45:00</div>
+      <div class="progress" id="progressText">Đã làm: 0 / 24 câu</div>
+      <button class="primary" id="submitBtn">Nộp bài &amp; Chấm điểm</button>
+    </div>
+
+    <div class="panel">
+      <h2 class="section">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm)</h2>
+      <div id="mcContainer"></div>
+
+      <h2 class="section">PHẦN II. Câu trắc nghiệm Đúng / Sai (4,0 điểm)</h2>
+      <div id="tfContainer"></div>
+
+      <h2 class="section">PHẦN III. Câu trắc nghiệm Trả lời ngắn (2,0 điểm)</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:0">Nhập số nguyên hoặc số thập phân (dùng dấu phẩy hoặc dấu chấm đều được chấp nhận).</p>
+      <div id="saContainer"></div>
+
+      <div class="btn-row">
+        <button class="primary" onclick="confirmSubmit()">Nộp bài ngay</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel result hidden" id="resultPanel">
+    <h2 style="color:var(--dark);margin-top:0">KẾT QUẢ KIỂM TRA THỬ</h2>
+    <p id="resultMessage" style="color:var(--muted)"></p>
+    <div class="score" id="totalScore">0,00 / 10 điểm</div>
+    <div class="score-grid">
+      <div class="score-box"><span>Phần I (Trắc nghiệm)</span><strong id="mcScore">0/16</strong></div>
+      <div class="score-box"><span>Phần II (Đúng / Sai)</span><strong id="tfScore">0,00 / 4,0đ</strong></div>
+      <div class="score-box"><span>Phần III (Trả lời ngắn)</span><strong id="saScore">0/4</strong></div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" id="newBtn">Làm lại (Xáo đề mới)</button>
+      <button class="secondary" id="exitBtn">Quay lại màn hình bắt đầu</button>
+    </div>
+    <h2 class="section" style="text-align:left;margin-top:28px">Chi tiết đáp án và lời giải</h2>
+    <div id="reviewContainer"></div>
+  </section>
+</main>
+
+<script>
+const BANK = {"mc": [{"lesson": "Bài 1", "q": "Trên đường tròn bán kính R = 10 cm, cung tròn có số đo 0,5 rad có độ dài bằng bao nhiêu?", "opts": ["5 cm.", "20 cm.", "5π cm.", "10 cm."], "k": 0, "why": "l = R·α = 10 × 0,5 = 5 cm."}, {"lesson": "Bài 2", "q": "Rút gọn biểu thức sin(a + b) + sin(a - b) ta được kết quả nào?", "opts": ["2 sin a cos b.", "2 cos a sin b.", "2 cos a cos b.", "-2 sin a sin b."], "k": 0, "why": "sin(a+b) + sin(a-b) = 2 sin a cos b."}, {"lesson": "Bài 3", "q": "Giá trị nhỏ nhất của hàm số y = 5 - 2sin 3x là bao nhiêu?", "opts": ["3.", "7.", "-2.", "5."], "k": 0, "why": "sin 3x ≤ 1 ⇒ y ≥ 5 - 2 = 3."}, {"lesson": "Bài 4", "q": "Số nghiệm của phương trình cos 2x = 1 trên đoạn [0; 2π] là bao nhiêu?", "opts": ["1.", "2.", "3.", "4."], "k": 2, "why": "2x = k2π ⇒ x = kπ. Trên [0; 2π] có 3 nghiệm: 0, π, 2π."}, {"lesson": "Bài 5", "q": "Cho dãy số (un) xác định bởi u1 = 1, u(n+1) = un + n. Giá trị của u4 bằng bao nhiêu?", "opts": ["4.", "7.", "11.", "6."], "k": 1, "why": "u2 = 1+1=2; u3 = 2+2=4; u4 = 4+3=7."}, {"lesson": "Bài 6", "q": "Một rạp hát có 15 hàng ghế, hàng đầu tiên có 20 ghế, mỗi hàng sau hơn hàng trước 2 ghế. Hàng thứ 15 có bao nhiêu ghế?", "opts": ["48.", "50.", "46.", "30."], "k": 0, "why": "u15 = 20 + 14×2 = 48."}, {"lesson": "Bài 7", "q": "Ba số x; 6; 18 theo thứ tự lập thành cấp số nhân. Giá trị của x là bao nhiêu?", "opts": ["2.", "3.", "-2.", "1."], "k": 0, "why": "q = 18/6 = 3 ⇒ x = 6/3 = 2."}, {"lesson": "Bài 8", "q": "Nhóm số liệu [50; 70) có độ dài nhóm bằng bao nhiêu?", "opts": ["10.", "20.", "60.", "120."], "k": 1, "why": "70 - 50 = 20."}, {"lesson": "Bài 9", "q": "Cho mẫu ghép nhóm: [0; 10): 3; [10; 20): 7; [20; 30): 10. Nhóm chứa tứ phân vị thứ hai Q2 là nhóm nào?", "opts": ["[0; 10).", "[10; 20).", "[20; 30).", "Không xác định."], "k": 1, "why": "n = 20, n/2 = 10. Tích lũy đến [10; 20) là 3 + 7 = 10 ≥ 10 nên thuộc [10; 20)."}, {"lesson": "Bài 10", "q": "Số mặt và số cạnh của một hình chóp tam giác (tứ diện) lần lượt là:", "opts": ["4 mặt, 6 cạnh.", "3 mặt, 6 cạnh.", "4 mặt, 4 cạnh.", "5 mặt, 8 cạnh."], "k": 0, "why": "Tứ diện có 4 mặt và 6 cạnh."}, {"lesson": "Bài 11", "q": "Cho tứ diện ABCD. Gọi I, J lần lượt là trung điểm AC và BC. Đường thẳng IJ song song với đường thẳng nào?", "opts": ["AB.", "CD.", "AD.", "BD."], "k": 0, "why": "IJ là đường trung bình của ΔABC nên IJ // AB."}, {"lesson": "Bài 12", "q": "Cho hình chóp S.ABCD có đáy ABCD là hình thang (AD // BC). Giao tuyến của (SAD) và (SBC) song song với đường thẳng nào?", "opts": ["AB.", "CD.", "AD và BC.", "AC."], "k": 2, "why": "AD // BC nên giao tuyến qua S song song với cả AD và BC."}, {"lesson": "Bài 13", "q": "Cho lăng trụ ABC.A'B'C'. Mặt phẳng (ABC) song song với mặt phẳng nào?", "opts": ["(ABB'A').", "(A'B'C').", "(BCC'B').", "(ACC'A')."], "k": 1, "why": "Hai mặt đáy của hình lăng trụ song song với nhau."}, {"lesson": "Bài 14", "q": "Qua phép chiếu song song, hình chiếu của một hình thoi (trong mặt phẳng không song song phương chiếu) có thể là hình nào?", "opts": ["Hình bình hành.", "Hình tam giác.", "Hình tròn.", "Hình ngũ giác."], "k": 0, "why": "Hình thoi là hình bình hành đặc biệt nên ảnh là hình bình hành."}, {"lesson": "Bài 15", "q": "Giá trị của lim (√(n² + 4n) - n) bằng bao nhiêu?", "opts": ["0.", "2.", "4.", "+∞."], "k": 1, "why": "Nhân liên hợp: 4n / (√(n² + 4n) + n) → 4/2 = 2."}, {"lesson": "Bài 16", "q": "Giá trị của lim(x→0) [√(x + 9) - 3] / x bằng bao nhiêu?", "opts": ["1/3.", "1/6.", "3.", "0."], "k": 1, "why": "Nhân liên hợp: 1 / (√(x+9) + 3) → 1 / (3 + 3) = 1/6."}], "tf": [{"lesson": "Bài 2 & 4", "stem": "Xét phương trình sin 2x = √3/2 trên đoạn [0; π].", "items": [["a) Phương trình tương đương sin 2x = sin(π/3).", true, "sin(π/3) = √3/2."], ["b) Nghiệm của phương trình là x = π/6 + kπ hoặc x = π/3 + kπ (k ∈ ℤ).", true, "2x = π/3 + k2π hoặc 2x = 2π/3 + k2π."], ["c) Trên [0; π], phương trình có đúng 2 nghiệm là π/6 và π/3.", true, "Ứng với k = 0."], ["d) Tổng các nghiệm trên [0; π] bằng π.", false, "Sai – π/6 + π/3 = π/2."]]}, {"lesson": "Bài 6 & 7", "stem": "Một người gửi tiết kiệm 100 triệu đồng theo thể thức lãi kép kì hạn 1 năm với lãi suất 6%/năm. Đặt u_n là số tiền cả gốc lẫn lãi sau n năm.", "items": [["a) Dãy (u_n) lập thành một cấp số nhân với công bội q = 1,06.", true, "u_(n+1) = u_n × 1,06."], ["b) Sau 1 năm, số tiền nhận được là 106 triệu đồng.", true, "100 × 1,06 = 106."], ["c) Công thức tổng quát u_n = 100 · (1,06)^n (triệu đồng).", true, "Sau n năm nhân n lần (1,06)."], ["d) Sau 2 năm, số tiền nhận được là đúng 112 triệu đồng.", false, "Sai – 100 × (1,06)² = 112,36 triệu đồng."]]}, {"lesson": "Bài 11 & 13", "stem": "Cho hình hộp ABCD.A'B'C'D'. Xét các khẳng định sau:", "items": [["a) Các cạnh bên AA', BB', CC', DD' đôi một song song và bằng nhau.", true, "Tính chất hình hộp."], ["b) Mặt phẳng (BDA') song song với mặt phẳng (B'D'C).", true, "BD // B'D' và DA' // CB'."], ["c) Đường thẳng A'C' song song với mặt phẳng (ABCD).", true, "A'C' // AC ⊂ (ABCD)."], ["d) Hai đường thẳng AA' và CD cắt nhau.", false, "Sai – AA' và CD là hai đường thẳng chéo nhau."]]}, {"lesson": "Bài 15 & 16", "stem": "Xét các giới hạn sau:", "items": [["a) lim(n→+∞) (5n + 1) / (n² + 1) = 0.", true, "Bậc tử < bậc mẫu."], ["b) lim(n→+∞) (4^n - 1) / (2 · 4^n + 3) = 1/2.", true, "Chia cho 4^n."], ["c) lim(x→-∞) √(9x² + 1) / x = -3.", true, "x < 0 nên √(9x²) = -3x."], ["d) lim(x→3-) (x + 1) / (x - 3) = +∞.", false, "Sai – tử → 4 > 0, mẫu → 0- nên giới hạn bằng -∞."]]}], "sa": [{"lesson": "Bài 1", "q": "Cho tan α = 3. Tính giá trị biểu thức A = (sin α + 2cos α) / (sin α - cos α) (nhập kết quả dạng số thập phân).", "accept": ["2.5", "2,5"], "display": "2,5", "why": "Chia tử và mẫu cho cos α: (3 + 2)/(3 - 1) = 5/2 = 2,5."}, {"lesson": "Bài 7", "q": "Cho cấp số nhân (un) có u1 = 2 và u3 = 18 (với công bội q > 0). Giá trị của u4 bằng bao nhiêu?", "accept": ["54"], "display": "54", "why": "q² = 18/2 = 9 ⇒ q = 3 ⇒ u4 = 18 × 3 = 54."}, {"lesson": "Bài 9", "q": "Cho bảng ghép nhóm: [0; 10): 4; [10; 20): 6; [20; 30): 10. Tính số trung bình cộng của mẫu số liệu.", "accept": ["18"], "display": "18", "why": "x̄ = (4×5 + 6×15 + 10×25) / 20 = 360 / 20 = 18."}, {"lesson": "Bài 16", "q": "Tính giá trị của giới hạn lim(x→4) (x² - 16) / (x - 4).", "accept": ["8"], "display": "8", "why": "Rút gọn (x - 4) còn x + 4 → 4 + 4 = 8."}]};
+
+const $ = id => document.getElementById(id);
+let current = null, clock = null, secondsLeft = 2700, submitted = false, examStarted = false, strictEnabled = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startExam(){
+  strictEnabled = $("strictMode").checked;
+  submitted = false;
+  examStarted = true;
+  secondsLeft = 45 * 60;
+  current = {
+    mc: shuffle(BANK.mc).map((q, idx) => {
+      const opts = shuffle(q.opts.map((text, j) => ({ text, correct: j === q.k })));
+      return { ...q, id: "mc_" + idx, shuffledOpts: opts };
+    }),
+    tf: shuffle(BANK.tf).map((q, idx) => ({ ...q, id: "tf_" + idx })),
+    sa: shuffle(BANK.sa).map((q, idx) => ({ ...q, id: "sa_" + idx }))
+  };
+  renderExam();
+  $("startPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.remove("hidden");
+  updateTimer();
+  updateProgress();
+  clearInterval(clock);
+  clock = setInterval(() => {
+    secondsLeft--;
+    updateTimer();
+    if(secondsLeft <= 0){
+      clearInterval(clock);
+      submitExam("Đã hết thời gian làm bài 45 phút.");
+    }
+  }, 1000);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderExam(){
+  $("mcContainer").innerHTML = current.mc.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.q}</div>
+      ${q.shuffledOpts.map((o, j) => `
+        <label class="option">
+          <input type="radio" name="${q.id}" value="${j}" onchange="updateProgress()">
+          <span><strong>${"ABCD"[j]}.</strong> ${o.text}</span>
+        </label>`).join("")}
+    </div>`).join("");
+
+  $("tfContainer").innerHTML = current.tf.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.stem}</div>
+      ${q.items.map((it, j) => `
+        <div class="tfrow">
+          <div>${it[0]}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="${q.id}_${j}" value="true" onchange="updateProgress()"> Đúng</label>
+            <label><input type="radio" name="${q.id}_${j}" value="false" onchange="updateProgress()"> Sai</label>
+          </div>
+        </div>`).join("")}
+    </div>`).join("");
+
+  $("saContainer").innerHTML = current.sa.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.q}</div>
+      <input class="short-input" type="text" id="${q.id}" placeholder="Nhập đáp án..." oninput="updateProgress()">
+    </div>`).join("");
+}
+
+function updateTimer(){
+  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const ss = String(secondsLeft % 60).padStart(2, "0");
+  $("timer").textContent = `${mm}:${ss}`;
+  $("timer").classList.toggle("warning", secondsLeft <= 300);
+}
+
+function updateProgress(){
+  if(!current) return;
+  let done = 0;
+  current.mc.forEach(q => { if(document.querySelector(`input[name="${q.id}"]:checked`)) done++; });
+  current.tf.forEach(q => {
+    let ok = true;
+    for(let j = 0; j < 4; j++) if(!document.querySelector(`input[name="${q.id}_${j}"]:checked`)) ok = false;
+    if(ok) done++;
+  });
+  current.sa.forEach(q => { if(($(q.id)?.value || "").trim() !== "") done++; });
+  $("progressText").textContent = `Đã làm: ${done} / 24 câu`;
+}
+
+function confirmSubmit(){
+  if(confirm("Bạn chắc chắn muốn nộp bài để chấm điểm ngay?")) submitExam("Thí sinh đã chủ động nộp bài.");
+}
+
+function normNum(s){
+  return String(s || "").trim().toLowerCase().replace(",", ".").replace(/\s+/g, "");
+}
+
+function submitExam(reason = "Bài làm đã được nộp."){
+  if(submitted || !current) return;
+  submitted = true;
+  examStarted = false;
+  clearInterval(clock);
+
+  let mcCorrect = 0, tfPoints = 0, tfItemsCorrect = 0, saCorrect = 0;
+  const reviews = [];
+
+  current.mc.forEach((q, i) => {
+    const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
+    const idx = chosen ? Number(chosen.value) : -1;
+    const rightIdx = q.shuffledOpts.findIndex(o => o.correct);
+    const ok = idx === rightIdx;
+    if(ok) mcCorrect++;
+    reviews.push(`
+      <div class="review-item ${ok ? "ok" : "no"}">
+        <div><strong>Phần I – Câu ${i + 1} (${q.lesson}):</strong> ${q.q}</div>
+        <div class="rev-ans">Bạn chọn: <strong>${idx >= 0 ? "ABCD"[idx] + ". " + q.shuffledOpts[idx].text : "Chưa trả lời"}</strong> • Đáp án đúng: <strong>${"ABCD"[rightIdx]}. ${q.shuffledOpts[rightIdx].text}</strong></div>
+        <div class="rev-why">💡 ${q.why}</div>
+      </div>`);
+  });
+
+  const tfTable = [0, 0.1, 0.25, 0.5, 1.0];
+  current.tf.forEach((q, i) => {
+    let cnt = 0;
+    const lines = [];
+    q.items.forEach((it, j) => {
+      const chosen = document.querySelector(`input[name="${q.id}_${j}"]:checked`);
+      const val = chosen ? (chosen.value === "true") : null;
+      const ok = val === it[1];
+      if(ok){ cnt++; tfItemsCorrect++; }
+      lines.push(`${ok ? "✓" : "✗"} ${it[0]} → <strong>Đáp án: ${it[1] ? "Đúng" : "Sai"}</strong> (${it[2]})`);
+    });
+    const pts = tfTable[cnt];
+    tfPoints += pts;
+    reviews.push(`
+      <div class="review-item ${cnt === 4 ? "ok" : "no"}">
+        <div><strong>Phần II – Câu ${i + 1} (${q.lesson}) — Đúng ${cnt}/4 ý (+${pts.toFixed(2).replace(".", ",")}đ):</strong> ${q.stem}</div>
+        <div class="rev-ans">${lines.join("<br>")}</div>
+      </div>`);
+  });
+
+  current.sa.forEach((q, i) => {
+    const raw = ($(q.id)?.value || "").trim();
+    const userVal = normNum(raw);
+    const accepted = q.accept.map(normNum);
+    const ok = accepted.includes(userVal);
+    if(ok) saCorrect++;
+    reviews.push(`
+      <div class="review-item ${ok ? "ok" : "no"}">
+        <div><strong>Phần III – Câu ${i + 1} (${q.lesson}):</strong> ${q.q}</div>
+        <div class="rev-ans">Bạn nhập: <strong>${raw || "Chưa trả lời"}</strong> • Đáp án đúng: <strong>${q.display}</strong></div>
+        <div class="rev-why">💡 ${q.why}</div>
+      </div>`);
+  });
+
+  const total = mcCorrect * 0.25 + tfPoints + saCorrect * 0.5;
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+  $("resultMessage").textContent = reason + " Dưới đây là điểm số và lời giải chi tiết từng câu.";
+  $("totalScore").textContent = `${total.toFixed(2).replace(".", ",")} / 10 điểm`;
+  $("mcScore").textContent = `${mcCorrect}/16 (${(mcCorrect * 0.25).toFixed(2).replace(".", ",")}đ)`;
+  $("tfScore").textContent = `${tfItemsCorrect}/16 ý (${tfPoints.toFixed(2).replace(".", ",")}đ)`;
+  $("saScore").textContent = `${saCorrect}/4 (${(saCorrect * 0.5).toFixed(2).replace(".", ",")}đ)`;
+  $("reviewContainer").innerHTML = reviews.join("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("startBtn").addEventListener("click", startExam);
+$("submitBtn").addEventListener("click", confirmSubmit);
+$("newBtn").addEventListener("click", startExam);
+$("exitBtn").addEventListener("click", () => {
+  clearInterval(clock);
+  examStarted = false;
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("startPanel").classList.remove("hidden");
+});
+
+document.addEventListener("visibilitychange", () => {
+  if(examStarted && strictEnabled && document.visibilityState === "hidden"){
+    submitExam("Chế độ phòng thi: phát hiện chuyển tab hoặc thu nhỏ trình duyệt.");
+  }
+});
+</script>
+</body>
+</html>
