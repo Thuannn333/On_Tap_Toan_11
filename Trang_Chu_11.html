@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập kiến thức Toán 11 (Bài 1 – Bài 16) – Kết nối tri thức</title>
+  <style>
+    :root {
+      --teal-dark: #0e4756;
+      --teal: #0e7490;
+      --teal-light: #2292ad;
+      --teal-soft: #e6f6fa;
+      --teal-pale: #f3fbfd;
+      --accent: #0f5c6e;
+      --text: #1b2d33;
+      --muted: #566c73;
+      --border: #cfe7ee;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #f2fafc, #e4f3f7);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { width: min(1100px, 92%); margin: 34px auto; }
+    header {
+      padding: 40px 26px;
+      text-align: center;
+      color: var(--white);
+      background: linear-gradient(135deg, #0d4a5a, #1b8aa6);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(14, 71, 86, 0.16);
+    }
+    header .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 14px;
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    header h1 { margin: 0; font-size: clamp(26px, 4vw, 39px); line-height: 1.25; }
+    header p.subtitle { margin: 12px 0 0; font-size: 16px; opacity: 0.95; }
+    .stats-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    main { display: grid; gap: 22px; margin-top: 24px; }
+    section {
+      padding: 26px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 5px 18px rgba(14, 71, 86, 0.06);
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 8px;
+      color: var(--teal-dark);
+      font-size: 22px;
+    }
+    .section-desc { margin: 0 0 18px 48px; color: var(--muted); font-size: 14.5px; }
+    .number {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      color: var(--white);
+      background: var(--teal);
+      border-radius: 50%;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .chapter-label {
+      margin: 20px 0 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chapter-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .lesson-link {
+      display: flex;
+      align-items: center;
+      min-height: 62px;
+      padding: 13px 16px;
+      color: var(--teal-dark);
+      text-decoration: none;
+      font-weight: 600;
+      background: var(--teal-pale);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .lesson-link::before {
+      content: "✓";
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      margin-right: 12px;
+      color: var(--white);
+      background: var(--teal-light);
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .lesson-link:hover {
+      background: var(--teal-soft);
+      border-color: #79c4d8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(14, 71, 86, 0.1);
+    }
+    .lesson-text { display: flex; flex-direction: column; gap: 2px; }
+    .lesson-sub { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .practice-area {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      background: #f9fdff;
+      border: 2px dashed #aad9e6;
+      border-radius: 12px;
+    }
+    .practice-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 14px 18px;
+      color: var(--teal-dark);
+      text-decoration: none;
+      font-weight: 700;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .practice-link:hover {
+      background: var(--teal-soft);
+      border-color: #79c4d8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(14, 71, 86, 0.1);
+    }
+    .practice-left { display: flex; align-items: center; gap: 12px; }
+    .practice-icon {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 16px;
+    }
+    .practice-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid #aad9e6;
+    }
+    footer { padding: 22px 10px 8px; color: var(--muted); text-align: center; font-size: 13.5px; }
+    @media (max-width: 720px) {
+      .container { margin: 18px auto; }
+      section { padding: 19px; }
+      .section-desc { margin-left: 0; }
+      .lesson-grid { grid-template-columns: 1fr; }
+      .section-heading { font-size: 19px; }
+      .practice-link { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="eyebrow">Tài liệu học tập • Bộ sách Kết nối tri thức</p>
+      <h1>ÔN TẬP KIẾN THỨC TOÁN 11</h1>
+      <p class="subtitle">Hệ thống hóa kiến thức từ Bài 1 đến Bài 16 (Chương I – Chương V) • Luyện tập &amp; Thi thử chuẩn GDPT 2018</p>
+      <div class="stats-bar">
+        <span class="stat-pill">Đầy đủ 16 bài học (Bài 1 – 16)</span>
+        <span class="stat-pill">5 Chương trọng tâm (Đại số – Hình học – Giới hạn)</span>
+        <span class="stat-pill">Ôn tập &amp; 2 Đề kiểm tra thử</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2 class="section-heading"><span class="number">1</span> Nội dung các bài học (Bài 1 – Bài 16)</h2>
+        <p class="section-desc">Mỗi bài gồm công thức trọng tâm, bảng giá trị/tính chất, lưu ý tránh sai sót và 6 câu tự luyện chấm điểm ngay.</p>
+
+        <div class="chapter-label">Chương I • Hàm số lượng giác và phương trình lượng giác (Bài 1 – Bài 4)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_1_Gia_tri_luong_giac_cua_goc_luong_giac.html">
+            <span class="lesson-text">
+              <span>Bài 1. Giá trị lượng giác của góc lượng giác</span>
+              <span class="lesson-sub">Đơn vị rad, đường tròn lượng giác, sin–cos–tan–cot &amp; cung liên kết</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_2_Cong_thuc_luong_giac.html">
+            <span class="lesson-text">
+              <span>Bài 2. Công thức lượng giác</span>
+              <span class="lesson-sub">Công thức cộng, nhân đôi, biến đổi tích thành tổng &amp; tổng thành tích</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_3_Ham_so_luong_giac.html">
+            <span class="lesson-text">
+              <span>Bài 3. Hàm số lượng giác</span>
+              <span class="lesson-sub">Tập xác định, tập giá trị, tính chẵn lẻ, tuần hoàn &amp; sự biến thiên</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_4_Phuong_trinh_luong_giac_co_ban.html">
+            <span class="lesson-text">
+              <span>Bài 4. Phương trình lượng giác cơ bản</span>
+              <span class="lesson-sub">Công thức nghiệm sin x = m, cos x = m, tan x = m, cot x = m</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="chapter-label">Chương II • Dãy số, Cấp số cộng và Cấp số nhân (Bài 5 – Bài 7)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_5_Day_so.html">
+            <span class="lesson-text">
+              <span>Bài 5. Dãy số</span>
+              <span class="lesson-sub">Cách cho dãy số, dãy số tăng – giảm &amp; dãy số bị chặn</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_6_Cap_so_cong.html">
+            <span class="lesson-text">
+              <span>Bài 6. Cấp số cộng</span>
+              <span class="lesson-sub">Công sai d, số hạng tổng quát u<sub>n</sub>, tính chất &amp; tổng n số hạng S<sub>n</sub></span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_7_Cap_so_nhan.html">
+            <span class="lesson-text">
+              <span>Bài 7. Cấp số nhân</span>
+              <span class="lesson-sub">Công bội q, số hạng tổng quát u<sub>n</sub>, tính chất &amp; tổng n số hạng S<sub>n</sub></span>
+            </span>
+          </a>
+        </div>
+
+        <div class="chapter-label">Chương III • Mẫu số liệu ghép nhóm (Bài 8 – Bài 9)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_8_Mau_so_lieu_ghep_nhom.html">
+            <span class="lesson-text">
+              <span>Bài 8. Mẫu số liệu ghép nhóm</span>
+              <span class="lesson-sub">Bảng tần số ghép nhóm, giá trị đại diện &amp; chuyển đổi mẫu ghép nhóm</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_9_Cac_so_dac_trung_do_xu_the_trung_tam.html">
+            <span class="lesson-text">
+              <span>Bài 9. Các số đặc trưng đo xu thế trung tâm</span>
+              <span class="lesson-sub">Số trung bình, trung vị (M<sub>e</sub>), tứ phân vị (Q<sub>1</sub>, Q<sub>2</sub>, Q<sub>3</sub>) &amp; mốt (M<sub>0</sub>)</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="chapter-label">Chương IV • Quan hệ song song trong không gian (Bài 10 – Bài 14)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_10_Duong_thang_va_mat_phang_trong_khong_gian.html">
+            <span class="lesson-text">
+              <span>Bài 10. Đường thẳng và mặt phẳng trong không gian</span>
+              <span class="lesson-sub">Các tính chất thừa nhận, xác định mặt phẳng, giao tuyến &amp; giao điểm</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_11_Hai_duong_thang_song_song.html">
+            <span class="lesson-text">
+              <span>Bài 11. Hai đường thẳng song song</span>
+              <span class="lesson-sub">Vị trí tương đối trong không gian &amp; định lí giao tuyến 3 mặt phẳng</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_12_Duong_thang_va_mat_phang_song_song.html">
+            <span class="lesson-text">
+              <span>Bài 12. Đường thẳng và mặt phẳng song song</span>
+              <span class="lesson-sub">Điều kiện song song, tính chất giao tuyến &amp; tìm thiết diện</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_13_Hai_mat_phang_song_song.html">
+            <span class="lesson-text">
+              <span>Bài 13. Hai mặt phẳng song song</span>
+              <span class="lesson-sub">Điều kiện song song, định lí Thalès trong không gian &amp; hình lăng trụ – hộp</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_14_Phep_chieu_song_song.html">
+            <span class="lesson-text">
+              <span>Bài 14. Phép chiếu song song</span>
+              <span class="lesson-sub">Tính chất bảo toàn tỉ số, song song &amp; hình biểu diễn hình không gian</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="chapter-label">Chương V • Giới hạn. Hàm số liên tục (Bài 15 – Bài 16)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_15_Gioi_han_cua_day_so.html">
+            <span class="lesson-text">
+              <span>Bài 15. Giới hạn của dãy số</span>
+              <span class="lesson-sub">Giới hạn hữu hạn, vô cực, cấp số nhân lùi vô hạn &amp; khử dạng vô định</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_16_Gioi_han_cua_ham_so.html">
+            <span class="lesson-text">
+              <span>Bài 16. Giới hạn của hàm số</span>
+              <span class="lesson-sub">Giới hạn tại 1 điểm, giới hạn một bên, tại vô cực &amp; khử dạng 0/0, ∞/∞</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading"><span class="number">2</span> Bài tập và ôn tập (Bài 1 – Bài 16)</h2>
+        <p class="section-desc">Hệ thống bài tập bám sát Chương I–V giúp ôn luyện theo từng chương và làm đề kiểm tra thử bấm giờ chuẩn cấu trúc GDPT 2018.</p>
+        <div class="practice-area">
+          <a class="practice-link" href="Bai_tap_on_tap_Toan_11_Bai_1_16.html">
+            <span class="practice-left">
+              <span class="practice-icon">✎</span>
+              <span class="lesson-text">
+                <span>1. Bài tập ôn tập tổng hợp Toán 11 (Bài 1 – Bài 16)</span>
+                <span class="lesson-sub">32 câu Trắc nghiệm + 8 câu Đúng/Sai • Lọc theo từng Chương I–V • Giải thích chi tiết ngay</span>
+              </span>
+            </span>
+            <span class="practice-badge">Tự luyện</span>
+          </a>
+
+          <a class="practice-link" href="Kiem_tra_thu_Toan_11_De_1.html">
+            <span class="practice-left">
+              <span class="practice-icon">⏱</span>
+              <span class="lesson-text">
+                <span>2. Kiểm tra thử Toán 11 (Bài 1 – 16) – Đề số 1</span>
+                <span class="lesson-sub">45 phút • 16 câu Trắc nghiệm (4,0đ) + 4 câu Đúng/Sai (4,0đ) + 4 câu Trả lời ngắn (2,0đ) • Xáo đề tự động</span>
+              </span>
+            </span>
+            <span class="practice-badge">Đề thi thử 1</span>
+          </a>
+
+          <a class="practice-link" href="Kiem_tra_thu_Toan_11_De_2.html">
+            <span class="practice-left">
+              <span class="practice-icon">★</span>
+              <span class="lesson-text">
+                <span>3. Kiểm tra thử Toán 11 (Bài 1 – 16) – Đề số 2 (Thông hiểu &amp; Vận dụng)</span>
+                <span class="lesson-sub">45 phút • Bộ câu hỏi lượng giác, cấp số, không gian &amp; giới hạn mới • Chấm điểm thang 10</span>
+              </span>
+            </span>
+            <span class="practice-badge">Đề thi thử 2</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Ôn tập kiến thức Toán 11 (Bài 1 – Bài 16) – Bộ sách Kết nối tri thức với cuộc sống
+    </footer>
+  </div>
+</body>
+</html>
